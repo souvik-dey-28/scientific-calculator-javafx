@@ -22,13 +22,13 @@
     <!-- Header Area using AnchorPane for absolute positioning -->
     <AnchorPane fx:id="header" styleClass="helptopDiv" onMousePressed="#handleWindowDrag" onMouseDragged="#handleWindowMove" minHeight="50" prefHeight="50">
         <!-- Text was padding:10 in HTML, so Top 10 Left 10 approx -->
-        <Label text="Scientific Calculator" textFill="white" style="-fx-font-weight: bold;" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0"/>
+        <Label fx:id="headerLabel" text="Scientific Calculator" textFill="white" style="-fx-font-weight: bold;" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0"/>
         
         <!-- Help Button: Right 79px -->
         <Button fx:id="helpButton" id="keyPad_Help" styleClass="btn-help" onAction="#handleHelp" AnchorPane.rightAnchor="79.0" AnchorPane.topAnchor="7.0"/>
         
-        <!-- Minimize: Right 42, Top 25 (Standard position for single window control next to close) -->
-        <Button styleClass="calc_min" onAction="#handleMinimize" AnchorPane.rightAnchor="42.0" AnchorPane.topAnchor="25.0"/>
+        <!-- Minimize button matching onlineassetment -->
+        <Button fx:id="minMaxButton" text="—" styleClass="calc_min" onAction="#handleMinimize" AnchorPane.rightAnchor="38.0" AnchorPane.topAnchor="9.0"/>
 
         <!-- Maximize Removed -->
 
@@ -43,7 +43,10 @@
             <!-- Display Area -->
             <VBox spacing="5" style="-fx-padding: 0 0 5 0;">
                 <TextField fx:id="displayHistory" styleClass="keyPad_TextBox1" editable="false" alignment="CENTER_RIGHT" text=""/>
-                <TextField fx:id="display" styleClass="keyPad_TextBox" editable="false" alignment="CENTER_RIGHT" text="0"/>
+                <StackPane>
+                    <TextField fx:id="display" styleClass="keyPad_TextBox" editable="false" alignment="CENTER_RIGHT" text="0"/>
+                    <Label fx:id="memoryIndicator" text="M" visible="false" StackPane.alignment="CENTER_LEFT" style="-fx-padding: 0 0 0 8; -fx-font-weight: bold; -fx-font-size: 12px; -fx-text-fill: #333;"/>
+                </StackPane>
             </VBox>
             
             <!-- Keypad (existing Grid) -->
@@ -116,9 +119,9 @@
         <Button text="-" onAction="#handleOperator" styleClass="button" GridPane.columnIndex="9" GridPane.rowIndex="4"/>
 
         <!-- Row 5 -->
-        <Button text="asin" onAction="#handleScientific" styleClass="button, min-text" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
-        <Button text="acos" onAction="#handleScientific" styleClass="button, min-text" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
-        <Button text="atan" onAction="#handleScientific" styleClass="button, min-text" GridPane.columnIndex="2" GridPane.rowIndex="5"/>
+        <Button text="sin⁻¹" onAction="#handleScientific" styleClass="button, min-text" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+        <Button text="cos⁻¹" onAction="#handleScientific" styleClass="button, min-text" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+        <Button text="tan⁻¹" onAction="#handleScientific" styleClass="button, min-text" GridPane.columnIndex="2" GridPane.rowIndex="5"/>
         <Button text="ʸ√x" onAction="#handleOperator" styleClass="button, min-text" GridPane.columnIndex="3" GridPane.rowIndex="5"/>
         <Button text="∛" onAction="#handleScientific" styleClass="button" GridPane.columnIndex="4" GridPane.rowIndex="5"/>
         <Button text="|x|" onAction="#handleScientific" styleClass="button" GridPane.columnIndex="5" GridPane.rowIndex="5"/>

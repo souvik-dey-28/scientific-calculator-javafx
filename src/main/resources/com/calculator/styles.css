@@ -15,6 +15,9 @@
     -fx-pref-width: 463px;
     -fx-max-width: 463px;
     -fx-border-style: solid;
+    /* Extra bottom border from Angular .calc_container */
+    -fx-border-color: #aaa #aaa #999 #aaa;
+    -fx-border-width: 1 1 7 1;
 }
 
 /* Header - Blue bar from Angular CSS */
@@ -74,16 +77,16 @@
 }
 
 .helptopDiv .calc_min {
-    -fx-background-color: #4286f3;
-    -fx-background-image: url("Sprite.png");
-    -fx-background-position: -146px -26px;
-    -fx-background-repeat: no-repeat;
-    -fx-min-width: 16px;
-    -fx-min-height: 3px;
-    -fx-max-width: 16px;
-    -fx-max-height: 3px;
-    -fx-pref-width: 16px;
-    -fx-pref-height: 3px;
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-min-width: 24px;
+    -fx-min-height: 24px;
+    -fx-max-width: 24px;
+    -fx-max-height: 24px;
+    -fx-pref-width: 24px;
+    -fx-pref-height: 24px;
     -fx-padding: 0;
     -fx-cursor: hand;
     -fx-border-width: 0;
